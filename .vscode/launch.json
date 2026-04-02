@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Odoo HR Project",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/odoo-bin",
+            "console": "integratedTerminal",
+            "args": [
+                "-c", "${workspaceFolder}/odoo.conf",
+                "-u", "your_hr_module_name",
+                "-d", "your_database_name",
+                "--dev=all"
+            ],
+            "python": "${command:python.interpreterPath}"
+        }
+    ]
+}

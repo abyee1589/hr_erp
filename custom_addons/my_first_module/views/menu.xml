@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Root -->
+        <menuitem id="menu_patient_root"
+                  name="Hospital"
+                  web_icon="my_first_module,static/description/icon.png"
+                  sequence="0"/>
+
+        <!-- Parent -->
+        <menuitem id="menu_patient_master"
+                  name="Patient Details"
+                  parent="menu_patient_root"
+                  sequence="0"/>
+
+    </data>
+
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_hospital_appointment_form" model="ir.ui.view">
+            <field name="name">hospital.appointment.form</field>
+            <field name="model">hospital.appointment</field>
+            <field name="arch" type="xml">
+                <form string="Appointment" create="0" delete="0" edit="0">
+                    <sheet>
+                        <group>
+                            <field name="patient_id"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                            <field name="ref"/>
+                            <field name="appointment_time"/>
+                            <field name="booking_date"/>
+                        </group>
+
+                        <!--                        Notebook-->
+                        <notebook>
+                            <page string="Prescription">
+                                <group>
+                                    <field name="prescription" placeholder="Enter your prescription"/>
+                                </group>
+                            </page>
+                            <page string="Pharmacy" name="pharmacy">
+                                <group>
+                                    <field name="booking_date"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <!--                    Chatter-->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_hospital_appointment_tree" model="ir.ui.view">
+            <field name="name">hospital.appointment.tree</field>
+            <field name="model">hospital.appointment</field>
+            <field name="arch" type="xml">
+                <tree create="0" delete="0" edit="0">
+                    <field name="patient_id"/>
+                    <field name="appointment_time"/>
+                    <field name="booking_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_hospital_appointment_search" model="ir.ui.view">
+            <field name="name">hospital.appointment.search</field>
+            <field name="model">hospital.appointment</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="patient_id"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_hospital_appointment" model="ir.actions.act_window">
+            <field name="name">Appointments</field>
+            <field name="res_model">hospital.appointment</field>
+            <field name="view_mode">tree,form</field>
+
+            <!--            Setting default context-->
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_patient_nocontext_smiling_face">Create your first appointment!</p>
+            </field>
+
+
+        </record>
+
+
+        <!-- Menu linked to action -->
+        <menuitem id="menu_appointment"
+                  name="Appointments"
+                  parent="menu_patient_root"
+                  sequence="0"
+                  action="action_hospital_appointment"/>
+    </data>
+</odoo>
